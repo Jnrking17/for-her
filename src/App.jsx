@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Background from "./Background";
 import LoveLetter from "./LoveLetter";
 import WhatILove from "./WhatILove";
 import Quiz from "./Quiz";
