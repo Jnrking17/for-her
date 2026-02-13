@@ -1,0 +1,110 @@
+.lovePage{
+  width: 100%;
+  max-width: 920px;
+}
+
+.loveHeader{
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.loveHeader h1{
+  margin: 0 0 8px;
+  font-size: 30px;
+}
+
+.loveHeader p{
+  margin: 0;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+.petalGrid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 800px){
+  .petalGrid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px){
+  .petalGrid{ grid-template-columns: repeat(1, minmax(0, 1fr)); }
+}
+
+.flipCard{
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  perspective: 900px;
+}
+
+.flipInner{
+  position: relative;
+  width: 100%;
+  min-height: 120px;
+  border-radius: 18px;
+  transform-style: preserve-3d;
+  transition: transform 380ms ease;
+}
+
+.flipInner.isFlipped{
+  transform: rotateY(180deg);
+}
+
+.flipFace{
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(20, 20, 30, 0.62);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.25);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+}
+
+.flipFront{
+  background: rgba(255, 77, 109, 0.10);
+}
+
+.petalIcon{
+  font-size: 28px;
+  margin-bottom: 6px;
+  opacity: 0.95;
+}
+
+.frontText{
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.flipBack{
+  transform: rotateY(180deg);
+  background: rgba(0,0,0,0.20);
+}
+
+.backText{
+  font-size: 15px;
+  line-height: 1.55;
+  opacity: 0.95;
+}
+
+.loveFooter{
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+/* reuse your theme button style */
+.primaryBtn{
+  padding: 10px 18px;
+  background: #ff4d6d;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: white;
+  font-weight: 700;
+}

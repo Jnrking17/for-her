@@ -1,0 +1,158 @@
+/* Page container */
+.loveWrap {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* Blooming flower background */
+.bloom {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.flower {
+  position: relative;
+  width: 420px;
+  height: 420px;
+  opacity: 0.18;
+  filter: blur(0.2px);
+  transform: translateY(-10px);
+  animation: bloomIn 2.2s ease-out forwards;
+}
+
+@keyframes bloomIn {
+  0% { transform: translateY(-10px) scale(0.65); opacity: 0.0; }
+  100% { transform: translateY(-10px) scale(1); opacity: 0.18; }
+}
+
+.petal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 170px;
+  height: 260px;
+  border-radius: 999px;
+  transform-origin: 50% 92%;
+  transform: translate(-50%, -92%) rotate(var(--r)) scale(0);
+  animation: petalOpen 2.4s cubic-bezier(.18,.84,.2,1) forwards;
+  /* subtle gradient */
+  background: radial-gradient(circle at 30% 30%, rgba(255,77,109,0.85), rgba(255,77,109,0.15));
+  box-shadow: 0 0 60px rgba(255,77,109,0.12);
+}
+
+@keyframes petalOpen {
+  0% { transform: translate(-50%, -92%) rotate(var(--r)) scale(0); }
+  60% { transform: translate(-50%, -92%) rotate(var(--r)) scale(1.02); }
+  100% { transform: translate(-50%, -92%) rotate(var(--r)) scale(1); }
+}
+
+.centerDot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: radial-gradient(circle at 35% 35%, rgba(255,231,166,0.95), rgba(255,231,166,0.25));
+  box-shadow: 0 0 80px rgba(255,231,166,0.18);
+  opacity: 0.35;
+}
+
+/* The letter "card" */
+.letterCard {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  background: rgba(20, 20, 30, 0.72);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 22px 22px 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+
+/* Scrollable letter area */
+.letterScroll {
+  max-height: 52vh;      /* adjust if you want taller/shorter */
+  overflow-y: auto;
+  padding-right: 10px;   /* space for scrollbar */
+}
+
+/* Optional: nicer scrollbar (Chrome/Edge) */
+.letterScroll::-webkit-scrollbar { width: 8px; }
+.letterScroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 77, 109, 0.35);
+  border-radius: 999px;
+}
+
+/* Clickable words */
+.easterWord {
+  color: #ff4d6d;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Popup */
+.popupOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.popupBox {
+  background: #1c1c25;
+  padding: 24px;
+  border-radius: 14px;
+  max-width: 360px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.primaryBtn {
+  margin-top: 18px;
+  padding: 10px 18px;
+  background: #ff4d6d;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .flower, .petal { animation: none; }
+  .petal { transform: translate(-50%, -92%) rotate(var(--r)) scale(1); }
+}
+
+/* Pulse animation */
+.flower.pulse {
+  animation: bloomIn 2.2s ease-out forwards, pulseFlower 0.8s ease-out;
+}
+
+@keyframes pulseFlower {
+  0% { transform: translateY(-10px) scale(1); }
+  50% { transform: translateY(-10px) scale(1.08); }
+  100% { transform: translateY(-10px) scale(1); }
+}
+
+.flower.pulse .petal {
+  box-shadow: 0 0 90px rgba(255,77,109,0.25);
+}
+
+.flower.pulse .centerDot {
+  box-shadow: 0 0 120px rgba(255,231,166,0.35);
+}

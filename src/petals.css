@@ -1,0 +1,27 @@
+.petalContainer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.petalFloat {
+  position: absolute;
+  top: -10%;
+  width: 14px;
+  height: 20px;
+  background: radial-gradient(circle at 30% 30%, #ff6b81, #ff4d6d);
+  border-radius: 50% 50% 50% 50%;
+  opacity: 0.6;
+  animation: floatDown linear infinite;
+}
+
+@keyframes floatDown {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
